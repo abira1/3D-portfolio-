@@ -67,7 +67,7 @@ const Header = () => {
         }}
         className="desktop-nav"
       >
-        {['About', 'Projects', 'Skills', 'Contact'].map((item) => (
+        {!isScrollDemoPage && ['About', 'Projects', 'Skills', 'Contact'].map((item) => (
           <button
             key={item}
             onClick={() => scrollToSection(item.toLowerCase())}
@@ -87,6 +87,30 @@ const Header = () => {
             {item}
           </button>
         ))}
+        <button
+          onClick={() => navigate(isScrollDemoPage ? '/' : '/scroll-demo')}
+          style={{
+            background: '#00FFD1',
+            border: 'none',
+            color: '#000000',
+            fontSize: '16px',
+            fontWeight: 500,
+            cursor: 'pointer',
+            transition: 'all 0.3s ease',
+            padding: '8px 20px',
+            borderRadius: '0px'
+          }}
+          onMouseEnter={(e) => {
+            e.target.style.background = 'rgba(0, 255, 209, 0.1)';
+            e.target.style.color = '#00FFD1';
+          }}
+          onMouseLeave={(e) => {
+            e.target.style.background = '#00FFD1';
+            e.target.style.color = '#000000';
+          }}
+        >
+          {isScrollDemoPage ? 'Home' : 'Scroll Demo'}
+        </button>
       </nav>
 
       {/* Mobile Menu Button */}
