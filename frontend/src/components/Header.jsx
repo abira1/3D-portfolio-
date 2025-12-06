@@ -146,7 +146,7 @@ const Header = () => {
           className="mobile-nav"
         >
           <nav style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            {['About', 'Projects', 'Skills', 'Contact'].map((item) => (
+            {!isScrollDemoPage && ['About', 'Projects', 'Skills', 'Contact'].map((item) => (
               <button
                 key={item}
                 onClick={() => scrollToSection(item.toLowerCase())}
@@ -164,6 +164,25 @@ const Header = () => {
                 {item}
               </button>
             ))}
+            <button
+              onClick={() => {
+                navigate(isScrollDemoPage ? '/' : '/scroll-demo');
+                setIsMobileMenuOpen(false);
+              }}
+              style={{
+                background: '#00FFD1',
+                border: 'none',
+                color: '#000000',
+                fontSize: '18px',
+                fontWeight: 500,
+                cursor: 'pointer',
+                textAlign: 'left',
+                padding: '12px 20px',
+                borderRadius: '0px'
+              }}
+            >
+              {isScrollDemoPage ? 'Home' : 'Scroll Demo'}
+            </button>
           </nav>
         </div>
       )}
